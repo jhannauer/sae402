@@ -13,13 +13,16 @@ public class GestionQuetes : MonoBehaviour
 
     void Start()
     {
-        // Exemple de quêtes
-        //quetes.Add(new Quete("Fuir l'oiseau en vous cachant dans l'arbre", 0));      // quete 1 : dès qu'on fuit = +1
-        quetes.Add(new Quete("Chercher du pollen", 10)); // quete 2 : ramasser 10 pollen
-        quetes.Add(new Quete("Trouver un fruit", 1));
-        quetes.Add(new Quete("Manger le fruit", 1));
-        quetes.Add(new Quete("Tuer tout les oiseaux", 5));
-        quetes.Add(new Quete("Vous n'avez plus rien à faire dans ce monde, monter dans l'espace", 0));
+        quetes.Add(new Quete("Chercher du pollen", 1));
+        quetes.Add(new Quete("Retourner dans l'arbre", 0));
+        quetes.Add(new Quete("Chercher du pollen", 1));
+        quetes.Add(new Quete("Retourner dans l'arbre", 0));
+        quetes.Add(new Quete("Chercher du pollen", 1));
+        quetes.Add(new Quete("Retourner dans l'arbre", 0));
+        quetes.Add(new Quete("Chercher du pollen", 1));
+        quetes.Add(new Quete("Retourner dans l'arbre", 0));
+        quetes.Add(new Quete("Chercher du pollen dernière fois", 1));
+        quetes.Add(new Quete("Fuir l'oiseau", 0));
 
         AfficherQuete();
     }
@@ -51,14 +54,15 @@ public class GestionQuetes : MonoBehaviour
 
     public void AjouterProgression(int valeur)
     {
+        Debug.Log("prog " + indexQueteActive + " val " + valeur);
+
         if (indexQueteActive >= quetes.Count) return;
 
         Quete q = quetes[indexQueteActive];
         q.AjouterProgression(valeur);
         barreQuete.value = q.progression;
         texteQuete.text = $"Quête {indexQueteActive + 1} : {q.titre}" +
-         (q.objectif > 0 ? $" ({q.progression}/{q.objectif})" : "");
-
+        (q.objectif > 0 ? $" ({q.progression}/{q.objectif})" : "");
 
         if (q.estTerminee)
         {
@@ -74,4 +78,6 @@ public class GestionQuetes : MonoBehaviour
             }
         }
     }
+    
+
 }

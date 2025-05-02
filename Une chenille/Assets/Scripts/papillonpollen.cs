@@ -2,19 +2,24 @@ using UnityEngine;
 
 public class PapillonCollecte : MonoBehaviour
 {
+    public GestionQuetes gestionQuetes;
 
-public GestionQuetes gestionQuetes;
+    private bool aPrisFleur = false;
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("Fleur"))
+        Debug.Log("coll" + other.gameObject.name);
+        if (other.CompareTag("Fleur") && !aPrisFleur)
         {
-            // Appelle le système de quête pour ajouter 1 pollen
-            gestionQuetes.AjouterProgression(1);
-
-
-            // Détruit ou désactive la fleur
-            Destroy(other.gameObject); // ou other.gameObject.SetActive(false);
+            gestionQuetes.AjouterProgression(1); 
+            Destroy(other.gameObject);
+            aPrisFleur = true; 
+        }
+        else if (other.CompareTag("Arbre") && aPrisFleur)
+        {
+            Debug.Log("Papillon touche lâ€™arbre avec une fleur.");
+            gestionQuetes.AjouterProgression(1); 
+            aPrisFleur = false; 
         }
     }
 }

@@ -4,8 +4,8 @@ public class Quete
 {
     public string titre;
     public bool estTerminee;
-    public int objectif;         // ex : 10 pollen
-    public int progression;      // ex : 3/10 pollen
+    public int objectif;         
+    public int progression;      
 
     public Quete(string titre, int objectif)
     {
