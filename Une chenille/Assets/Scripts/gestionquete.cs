@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.SceneManagement;
 using TMPro;
 
 public class GestionQuetes : MonoBehaviour
@@ -22,7 +23,6 @@ public class GestionQuetes : MonoBehaviour
         quetes.Add(new Quete("Chercher du pollen", 1));
         quetes.Add(new Quete("Retourner dans l'arbre", 0));
         quetes.Add(new Quete("Chercher du pollen dernière fois", 1));
-        quetes.Add(new Quete("Fuir l'oiseau", 0));
 
         AfficherQuete();
     }
@@ -32,7 +32,7 @@ public class GestionQuetes : MonoBehaviour
         if (indexQueteActive >= quetes.Count) return;
 
         Quete q = quetes[indexQueteActive];
-        string texte = $"Quête {indexQueteActive + 1} : {q.titre}";
+        string texte = q.titre;
         bool afficherProgression = q.objectif > 0;
 
         if (afficherProgression)
@@ -61,8 +61,8 @@ public class GestionQuetes : MonoBehaviour
         Quete q = quetes[indexQueteActive];
         q.AjouterProgression(valeur);
         barreQuete.value = q.progression;
-        texteQuete.text = $"Quête {indexQueteActive + 1} : {q.titre}" +
-        (q.objectif > 0 ? $" ({q.progression}/{q.objectif})" : "");
+        texteQuete.text = q.titre + (q.objectif > 0 ? $" ({q.progression}/{q.objectif})" : "");
+
 
         if (q.estTerminee)
         {
@@ -71,9 +71,10 @@ public class GestionQuetes : MonoBehaviour
             {
                 AfficherQuete();
             }
-            else
+
+            else if(q.titre=="Chercher du pollen dernière fois")
             {
-                texteQuete.text = "Toutes les quêtes sont terminées !";
+                SceneManager.LoadScene(3);
                 barreQuete.gameObject.SetActive(false);
             }
         }

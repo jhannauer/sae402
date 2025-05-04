@@ -1,5 +1,5 @@
 using UnityEngine;
-
+using UnityEngine.SceneManagement;
 public class Player_Move : MonoBehaviour
 {
     public CharacterController controller;
@@ -10,6 +10,19 @@ public class Player_Move : MonoBehaviour
 
     public float turnSmoothTime = 0.1f;
     float turnSmoothVelocity;
+
+    private bool hasEatenFruit = false; // Variable pour vérifier si le fruit a été mangé
+
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag("Fruit") && !hasEatenFruit)
+        {
+            hasEatenFruit = true; // Marque le fruit comme mangé
+            Destroy(other.gameObject); // Supprime le fruit après récupération
+            SceneManager.LoadScene(5); // Charge la Scène du jeu ayant la position 5
+        }
+    }
 
     void Update()
     {
@@ -34,5 +47,6 @@ public class Player_Move : MonoBehaviour
 
             controller.Move(moveDir.normalized * speed * Time.deltaTime);
         }
+        
     }
 }
