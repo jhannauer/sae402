@@ -8,10 +8,12 @@ public class RandomMover : MonoBehaviour
     public float waitTime = 0;  // Temps d'attente entre les déplacements
     public float rotationSpeed = 30; // Vitesse de rotation
 
+    private Vector3 startPosition;
     private Vector3 targetPosition;
 
     void Start()
     {
+        startPosition = transform.position;
         StartCoroutine(MoveRandomly());
     }
 
@@ -20,10 +22,10 @@ public class RandomMover : MonoBehaviour
         while (true)
         {
             // Choisir une position aléatoire dans la zone
-            targetPosition = new Vector3(
-                Random.Range(-tailleZone.x / 2f, tailleZone.x / 2f),
-                transform.position.y, // garder la hauteur actuelle
-                Random.Range(-tailleZone.z / 2f, tailleZone.z / 2f)
+            targetPosition = startPosition + new Vector3(
+            Random.Range(-tailleZone.x / 2f, tailleZone.x / 2f),
+            0f,
+            Random.Range(-tailleZone.z / 2f, tailleZone.z / 2f)
             );
 
             // Déplacement vers la position cible
