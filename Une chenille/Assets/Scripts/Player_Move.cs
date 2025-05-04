@@ -9,6 +9,7 @@ public class Player_Move : MonoBehaviour
     public float verticalSpeed = 3f; // Vitesse de montée/descente
 
     public float turnSmoothTime = 0.1f;
+    private Animator Animator;
     float turnSmoothVelocity;
 
     private bool hasEatenFruit = false; // Variable pour vérifier si le fruit a été mangé
@@ -51,6 +52,7 @@ public class Player_Move : MonoBehaviour
             moveDir.y = elevation * verticalSpeed;
 
             controller.Move(moveDir.normalized * speed * Time.deltaTime);
+
         }
     }
 }

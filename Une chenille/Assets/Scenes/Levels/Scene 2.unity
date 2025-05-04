@@ -144801,6 +144801,7 @@ MonoBehaviour:
   speed: 30
   verticalSpeed: 3
   turnSmoothTime: 0.1
+  Animator: {fileID: 1975319945}
 --- !u!143 &1975319944
 CharacterController:
   m_ObjectHideFlags: 0
