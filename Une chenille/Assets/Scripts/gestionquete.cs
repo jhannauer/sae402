@@ -7,22 +7,21 @@ using TMPro;
 public class GestionQuetes : MonoBehaviour
 {
     public TextMeshProUGUI texteQuete;
-    public Slider barreQuete;
 
     private List<Quete> quetes = new List<Quete>();
     private int indexQueteActive = 0;
 
     void Start()
     {
-        quetes.Add(new Quete("Chercher du pollen", 1));
+        quetes.Add(new Quete("Chercher du pollen", 0));
         quetes.Add(new Quete("Retourner dans l'arbre", 0));
-        quetes.Add(new Quete("Chercher du pollen", 1));
+        quetes.Add(new Quete("Chercher du pollen", 0));
         quetes.Add(new Quete("Retourner dans l'arbre", 0));
-        quetes.Add(new Quete("Chercher du pollen", 1));
+        quetes.Add(new Quete("Chercher du pollen", 0));
         quetes.Add(new Quete("Retourner dans l'arbre", 0));
-        quetes.Add(new Quete("Chercher du pollen", 1));
+        quetes.Add(new Quete("Chercher du pollen", 0));
         quetes.Add(new Quete("Retourner dans l'arbre", 0));
-        quetes.Add(new Quete("Chercher du pollen dernière fois", 1));
+        quetes.Add(new Quete("Chercher du pollen dernière fois", 0));
 
         AfficherQuete();
     }
@@ -38,18 +37,11 @@ public class GestionQuetes : MonoBehaviour
         if (afficherProgression)
         {
             texte += $" ({q.progression}/{q.objectif})";
-            barreQuete.gameObject.SetActive(true);
-            barreQuete.maxValue = q.objectif;
-            barreQuete.value = q.progression;
-        }
-        else
-        {
-            barreQuete.gameObject.SetActive(false);
+
         }
 
         texteQuete.text = texte;
-        barreQuete.maxValue = q.objectif;
-        barreQuete.value = q.progression;
+
     }
 
     public void AjouterProgression(int valeur)
@@ -60,7 +52,6 @@ public class GestionQuetes : MonoBehaviour
 
         Quete q = quetes[indexQueteActive];
         q.AjouterProgression(valeur);
-        barreQuete.value = q.progression;
         texteQuete.text = q.titre + (q.objectif > 0 ? $" ({q.progression}/{q.objectif})" : "");
 
 
@@ -75,7 +66,6 @@ public class GestionQuetes : MonoBehaviour
             else if(q.titre=="Chercher du pollen dernière fois")
             {
                 SceneManager.LoadScene(3);
-                barreQuete.gameObject.SetActive(false);
             }
         }
     }
