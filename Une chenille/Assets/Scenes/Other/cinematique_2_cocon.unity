@@ -217,7 +217,7 @@ MonoBehaviour:
   - {fileID: 734831035}
   - {fileID: 662421955}
   - {fileID: 968876403}
-  vitesse: 0.1
+  vitesse: 2
   vitesseRotation: 5
 --- !u!54 &79008207
 Rigidbody:

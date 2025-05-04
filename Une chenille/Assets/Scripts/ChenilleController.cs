@@ -4,11 +4,11 @@ using System.Collections;
 
 public class ChenilleController : MonoBehaviour
 {
-    [Header("Déplacement")]
+    [Header("Deplacement")]
     public float vitesseVerticale = 0.1f;
-    public float vitesseLatérale = 0.3f;
+    public float vitesseLaterale = 0.3f;
 
-    [Header("Références")]
+    [Header("Rï¿½fï¿½rences")]
     public Transform tronc;
     public Transform positionBasDuTronc;
     public TransitionController transition;
@@ -19,8 +19,8 @@ public class ChenilleController : MonoBehaviour
 
     private float angleSurTronc = 0f;
     private bool peutBouger = true;
-    private bool collisionDéjàDétectée = false;
-    private Vector3 positionPrécédente;
+    private bool collisionDejeDetectee = false;
+    private Vector3 positionPrecedente;
     private bool enMouvement = false;
 
     void Start()
@@ -30,7 +30,7 @@ public class ChenilleController : MonoBehaviour
             animator = GetComponent<Animator>() ?? GetComponentInChildren<Animator>();
         }
 
-        positionPrécédente = transform.position;
+        positionPrecedente = transform.position;
     }
 
     void Update()
@@ -45,9 +45,9 @@ public class ChenilleController : MonoBehaviour
             return;
         }
 
-        positionPrécédente = transform.position;
+        positionPrecedente = transform.position;
 
-        // Contrôles clavier
+        // Contrï¿½les clavier
         float inputY = 0f;
         if (Input.GetKey(KeyCode.W)) inputY = 0.1f;
         else if (Input.GetKey(KeyCode.S)) inputY = -0.1f;
@@ -58,7 +58,7 @@ public class ChenilleController : MonoBehaviour
         if (Input.GetKey(KeyCode.A)) inputX = 0.1f;
         else if (Input.GetKey(KeyCode.D)) inputX = -0.1f;
 
-        angleSurTronc += inputX * vitesseLatérale * Time.deltaTime;
+        angleSurTronc += inputX * vitesseLaterale * Time.deltaTime;
 
         float rayon = 0.5f;
         float posX = tronc.position.x + Mathf.Cos(angleSurTronc) * rayon;
@@ -71,14 +71,14 @@ public class ChenilleController : MonoBehaviour
         direction.y = 0f;
         transform.rotation = Quaternion.LookRotation(direction);
 
-        GérerAnimation();
+        GererAnimation();
     }
 
-    void GérerAnimation()
+    void GererAnimation()
     {
         if (animator != null)
         {
-            float distanceParcourue = Vector3.Distance(transform.position, positionPrécédente);
+            float distanceParcourue = Vector3.Distance(transform.position, positionPrecedente);
             bool estEnMouvement = distanceParcourue > seuilMouvement;
 
             if (estEnMouvement != enMouvement)
@@ -97,11 +97,11 @@ public class ChenilleController : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (collisionDéjàDétectée) return;
+        if (collisionDejeDetectee) return;
 
         if (other.CompareTag("LigneArrivee"))
         {
-            collisionDéjàDétectée = true;
+            collisionDejeDetectee = true;
             peutBouger = false;
 
             if (animator != null)
@@ -121,22 +121,22 @@ public class ChenilleController : MonoBehaviour
 
         if (other.CompareTag("Cible"))
         {
-            collisionDéjàDétectée = true;
+            collisionDejeDetectee = true;
 
             CibleController cible = other.GetComponent<CibleController>();
             if (cible != null) cible.StopperMouvement();
 
-            StartCoroutine(BloquerEtRéinitialiser());
+            StartCoroutine(BloquerEtReinitialiser());
         }
     }
 
     IEnumerator PasserALaCinematiqueApresDelai(float delai)
     {
         yield return new WaitForSeconds(delai);
-        SceneManager.LoadScene("cinematique_2_cocon"); 
+        SceneManager.LoadScene(2); 
     }
 
-    IEnumerator BloquerEtRéinitialiser()
+    IEnumerator BloquerEtReinitialiser()
     {
         peutBouger = false;
 
@@ -150,14 +150,14 @@ public class ChenilleController : MonoBehaviour
 
         if (positionBasDuTronc != null)
         {
-            float durée = 1.5f;
+            float duree = 1.5f;
             float temps = 0f;
             Vector3 depart = transform.position;
             Vector3 cible = positionBasDuTronc.position;
 
-            while (temps < durée)
+            while (temps < duree)
             {
-                transform.position = Vector3.Lerp(depart, cible, temps / durée);
+                transform.position = Vector3.Lerp(depart, cible, temps / duree);
                 temps += Time.deltaTime;
                 yield return null;
             }
@@ -166,6 +166,6 @@ public class ChenilleController : MonoBehaviour
         }
 
         peutBouger = true;
-        collisionDéjàDétectée = false;
+        collisionDejeDetectee = false;
     }
 }

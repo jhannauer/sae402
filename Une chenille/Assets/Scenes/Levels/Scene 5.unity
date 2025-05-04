@@ -72742,7 +72742,7 @@ RectTransform:
   m_GameObject: {fileID: 873435189}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 3.4882598, y: 1.1132, z: 1.1132}
+  m_LocalScale: {x: 4.696942, y: 1.4989238, z: 1.4989238}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 246402562}
@@ -72750,7 +72750,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -550, y: 301}
+  m_AnchoredPosition: {x: -757, y: 368}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &873435191
@@ -154761,7 +154761,7 @@ Animator:
   m_GameObject: {fileID: 1975319941}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: dc51c3245c159754680dd4627063b8f4, type: 2}
+  m_Controller: {fileID: 9100000, guid: 546205734eaaade42a53d3e34cd4db5a, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
