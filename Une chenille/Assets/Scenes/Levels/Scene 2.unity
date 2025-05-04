@@ -18976,10 +18976,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 873435190}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 1.7000122, y: -2}
-  m_SizeDelta: {x: 134.9316, y: -46.0131}
+  m_SizeDelta: {x: 278.93158, y: 53.9869}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!4 &247877874 stripped
 Transform:
@@ -21289,7 +21289,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -279, y: 142}
+  m_AnchoredPosition: {x: -543.30005, y: 271.3}
   m_SizeDelta: {x: 160, y: 20}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1001 &268918237
@@ -63162,7 +63162,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -238, y: 165}
+  m_AnchoredPosition: {x: -502.3, y: 294.3}
   m_SizeDelta: {x: -1356, y: -620}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &873435191
@@ -144801,7 +144801,6 @@ MonoBehaviour:
   speed: 30
   verticalSpeed: 3
   turnSmoothTime: 0.1
-  Animator: {fileID: 1975319945}
 --- !u!143 &1975319944
 CharacterController:
   m_ObjectHideFlags: 0
