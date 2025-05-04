@@ -46,10 +46,7 @@ public class Player_Move : MonoBehaviour
             moveDir.y = elevation * verticalSpeed;
 
             controller.Move(moveDir.normalized * speed * Time.deltaTime);
-            Animator.SetBool("Volage", true);
         }
-        else{
-            Animator.SetBool("Volage", false);
-        }
+        
     }
 }
