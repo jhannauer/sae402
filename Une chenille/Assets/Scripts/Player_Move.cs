@@ -24,9 +24,14 @@ public class Player_Move : MonoBehaviour
         }
     }
 
-    void Update()
+    void Start()
     {
         Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
+    }
+
+    void Update()
+    {
 
         // Récupération des entrées pour les mouvements horizontaux et verticaux
         float horizontal = Input.GetAxis("Horizontal");
@@ -47,6 +52,5 @@ public class Player_Move : MonoBehaviour
 
             controller.Move(moveDir.normalized * speed * Time.deltaTime);
         }
-        
     }
 }
