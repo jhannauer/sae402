@@ -3,6 +3,8 @@ using UnityEngine;
 public class Player_Move : MonoBehaviour
 {
     public CharacterController controller;
+    public Animator Animator;
+
     public Transform cam;
 
     public float speed = 6f;
@@ -33,6 +35,10 @@ public class Player_Move : MonoBehaviour
             moveDir.y = elevation * verticalSpeed;
 
             controller.Move(moveDir.normalized * speed * Time.deltaTime);
+            Animator.SetBool("Volage", true);
+        }
+        else{
+            Animator.SetBool("Volage", false);
         }
     }
 }
